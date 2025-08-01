@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards - Study OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/themes.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body class="bg-light">
+    <div id="loader">
+        <div id="loader-logo">StudyOS</div>
+    </div>
+    <header>
+        <!-- Navigation will be loaded here by main.js -->
+    </header>
+    <main class="container flashcards-container">
+        <aside class="decks-sidebar">
+            <h2>Decks</h2>
+            <div class="deck-carousel">
+                <div id="decks-list-carousel" class="carousel-track">
+                    <!-- Decks will be populated here -->
+                </div>
+            </div>
+            <div class="deck-actions">
+                <input type="text" id="new-deck-name" placeholder="New Deck Name">
+                <button id="add-deck" class="button">Add Deck</button>
+            </div>
+        </aside>
+
+        <section class="flashcards-main">
+            <div id="deck-view">
+                <h2 id="current-deck-name">Select a Deck</h2>
+                <div id="deck-stats"></div>
+                <div class="deck-controls">
+                    <button id="start-study" class="button">Study Deck</button>
+                    <button id="delete-deck" class="button button-danger">Delete Deck</button>
+                </div>
+
+                <div id="add-card-form" class="card">
+                    <h3>Add New Card</h3>
+                    <textarea id="card-front" placeholder="Front of the card"></textarea>
+                    <textarea id="card-back" placeholder="Back of the card"></textarea>
+                    <button id="add-card" class="button">Add Card</button>
+                </div>
+                 <div class="deck-io-actions">
+                    <button id="export-deck" class="button">Export Deck</button>
+                    <button id="import-deck" class="button">Import Deck</button>
+                    <button id="claude-card-generator" class="button">Generate with AI</button>
+                </div>
+            </div>
+
+            <div id="study-view" class="hidden">
+                <div class="study-card-container">
+                    <div class="study-card threed-flip">
+                        <div class="study-card-front"></div>
+                        <div class="study-card-back"></div>
+                    </div>
+                </div>
+                <div class="study-controls">
+                    <button id="reveal-answer" class="button">Reveal</button>
+                    <div id="difficulty-buttons" class="hidden">
+                        <button class="button button-danger" data-rating="0">Again</button>
+                        <button class="button" data-rating="3">Hard</button>
+                        <button class="button" data-rating="4">Good</button>
+                        <button class="button" data-rating="5">Easy</button>
+                    </div>
+                </div>
+                 <button id="end-study" class="button">End Session</button>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="modules/main.js"></script>
+    <script src="modules/gamification.js"></script>
+    <script src="modules/flashcards.js"></script>
+</body>
+</html>

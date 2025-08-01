@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Study OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/themes.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body class="bg-light">
+    <div id="loader">
+        <div id="loader-logo">StudyOS</div>
+    </div>
+    <header>
+        <!-- Navigation will be loaded here by main.js -->
+    </header>
+    <main class="container">
+        <div class="dashboard-grid">
+            <section class="welcome-card card">
+                <h2>Welcome, [User]!</h2>
+                <p>Let's make today productive.</p>
+                <div class="xp-bar">
+                    <div class="xp-level">Level 1</div>
+                    <progress value="20" max="100"></progress>
+                    <div class="xp-points">20/100 XP</div>
+                </div>
+                <div class="streaks">
+                    <span>🔥 Daily Streak: 3</span>
+                    <span>🎯 Focus Score: 85%</span>
+                </div>
+            </section>
+
+            <section class="avatar-snapshot-card card">
+                <h3>Your Avatar</h3>
+                <div class="avatar-display">
+                    <!-- Placeholder for avatar image -->
+                    <img src="assets/icon-192.png" alt="User Avatar" style="width: 80px; height: 80px; border-radius: 50%;">
+                </div>
+                <a href="avatar.html" class="button">Customize</a>
+            </section>
+
+            <section class="quick-launch-card card">
+                <h3>Quick Launch</h3>
+                <div class="quick-launch-buttons">
+                    <a href="notes.html" class="button">Notes</a>
+                    <a href="flashcards.html" class="button">Flashcards</a>
+                    <a href="assignments.html" class="button">Assignments</a>
+                    <a href="ai.html" class="button">AI Agents</a>
+                </div>
+            </section>
+
+            <section class="subject-progress-card card">
+                <h3>Subject Progress</h3>
+                <ul class="progress-list">
+                    <li><span>Mathematics</span><progress value="70" max="100"></progress></li>
+                    <li><span>Physics</span><progress value="50" max="100"></progress></li>
+                    <li><span>Chemistry</span><progress value="85" max="100"></progress></li>
+                    <li><span>English</span><progress value="60" max="100"></progress></li>
+                </ul>
+            </section>
+
+            <section class="motivational-quote-card card">
+                <h3>Quote of the Day</h3>
+                <div class="motivational-quote">
+                    <p>"The secret of getting ahead is getting started."</p>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="modules/main.js"></script>
+    <script src="modules/gamification.js"></script>
+    <script src="modules/dashboard.js"></script>
+</body>
+</html>

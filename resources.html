@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources - Study OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/themes.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body class="bg-light">
+    <div id="loader">
+        <div id="loader-logo">StudyOS</div>
+    </div>
+    <header>
+        <!-- Navigation will be loaded here by main.js -->
+    </header>
+    <main class="container resources-container">
+        <aside class="resources-sidebar">
+            <h2>My Resources</h2>
+            <div class="upload-section card">
+                <h3>Upload New Resource</h3>
+                <input type="file" id="resource-upload" class="hidden">
+                <button id="upload-btn" class="button">Choose File</button>
+                <div id="upload-details" class="hidden">
+                    <input type="text" id="resource-title" placeholder="Resource Title/Description">
+                    <input type="text" id="resource-tags" placeholder="Tags (comma-separated)">
+                    <button id="save-resource-btn" class="button">Save to Library</button>
+                </div>
+            </div>
+            <input type="search" id="search-resources" placeholder="Search resources...">
+            <ul id="resources-list"></ul>
+        </aside>
+        <section class="resource-viewer">
+            <div id="viewer-welcome">
+                <h2>Select or upload a resource to view it here.</h2>
+            </div>
+            <div id="image-viewer" class="hidden">
+                <img id="image-display" src="" alt="Resource Image">
+            </div>
+            <div id="pdf-viewer" class="hidden">
+                <div id="pdf-controls">
+                    <button id="pdf-prev" class="button">&lt; Prev</button>
+                    <span>Page: <span id="pdf-page-num"></span> / <span id="pdf-page-count"></span></span>
+                    <button id="pdf-next" class="button">Next &gt;</button>
+                </div>
+                <canvas id="pdf-canvas"></canvas>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.172/pdf.min.mjs" type="module"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="modules/main.js"></script>
+    <script src="modules/gamification.js"></script>
+    <script src="modules/resources.js"></script>
+</body>
+</html>

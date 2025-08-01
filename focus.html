@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus - Study OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/themes.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body class="bg-light">
+    <div id="loader">
+        <div id="loader-logo">StudyOS</div>
+    </div>
+    <header>
+        <!-- Navigation will be loaded here by main.js -->
+    </header>
+    <main class="container focus-container">
+        <h1>Focus Mode</h1>
+        <p>Enter Zen Mode to block out distractions and listen to calming music.</p>
+
+        <div id="zen-mode-player" class="card">
+            <div class="player-info">
+                <h3 id="track-title">Lofi Chill</h3>
+                <p id="track-artist">Study Beats</p>
+            </div>
+
+            <audio id="audio-player"></audio>
+
+            <div class="player-controls">
+                <button id="prev-track-btn" class="button">⏮</button>
+                <button id="play-pause-btn" class="button">▶</button>
+                <button id="next-track-btn" class="button">⏭</button>
+            </div>
+
+            <div class="timer-display">
+                <h2>Focus Timer</h2>
+                <p id="focus-timer-display">00:00:00</p>
+            </div>
+
+            <button id="toggle-zen-mode" class="button">Enter Zen Mode</button>
+        </div>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="modules/main.js"></script>
+    <script src="modules/gamification.js"></script>
+    <script src="modules/focus.js"></script>
+</body>
+</html>

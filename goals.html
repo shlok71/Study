@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goals - Study OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/themes.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body class="bg-light">
+    <div id="loader">
+        <div id="loader-logo">StudyOS</div>
+    </div>
+    <header>
+        <!-- Navigation will be loaded here by main.js -->
+    </header>
+    <main class="container">
+        <h1>Goal Planning System</h1>
+
+        <section class="add-goal-card card">
+            <h3>Add a New Goal</h3>
+            <form id="add-goal-form">
+                <div class="form-group">
+                    <label for="goal-title">Goal Title</label>
+                    <input type="text" id="goal-title" placeholder="e.g., Master Calculus" required>
+                </div>
+                <div class="form-group">
+                    <label for="goal-description">Description</label>
+                    <textarea id="goal-description" placeholder="Why is this goal important?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="goal-target-date">Target Date</label>
+                    <input type="date" id="goal-target-date" required>
+                </div>
+                <button type="submit" class="button">Add Goal</button>
+            </form>
+        </section>
+
+        <div class="goals-container">
+            <aside class="goals-list-sidebar">
+                <h2>Your Goals</h2>
+                <ul id="goals-list">
+                    <!-- Goals will be populated here -->
+                </ul>
+            </aside>
+            <section id="goal-detail-view" class="card hidden">
+                <div class="goal-header">
+                    <h2 id="detail-goal-title"></h2>
+                    <div class="progress-ring-container">
+                        <svg class="progress-ring" width="120" height="120">
+                            <circle class="progress-ring-circle-bg" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                            <circle class="progress-ring-circle" id="goal-progress-ring" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                        </svg>
+                        <span id="goal-progress-text">0%</span>
+                    </div>
+                </div>
+                <p id="detail-goal-description"></p>
+                <p><strong>Target Date:</strong> <span id="detail-goal-target-date"></span></p>
+
+                <div class="subtasks-section">
+                    <h3>Sub-tasks / Milestones</h3>
+                    <ul id="subtasks-list"></ul>
+                    <div class="add-subtask-form">
+                        <input type="text" id="new-subtask-title" placeholder="New sub-task...">
+                        <button id="add-subtask-btn" class="button">Add</button>
+                    </div>
+                </div>
+                 <button id="delete-goal-btn" class="button button-danger">Delete Goal</button>
+            </section>
+        </div>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="modules/main.js"></script>
+    <script src="modules/gamification.js"></script>
+    <script src="modules/goals.js"></script>
+</body>
+</html>

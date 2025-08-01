@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomodoro - Study OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/themes.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body class="bg-light">
+    <div id="loader">
+        <div id="loader-logo">StudyOS</div>
+    </div>
+    <header>
+        <!-- Navigation will be loaded here by main.js -->
+    </header>
+    <main class="container pomodoro-container">
+        <div class="timer-section card">
+            <div class="timer-mode-buttons">
+                <button id="mode-pomodoro" class="button active">Pomodoro</button>
+                <button id="mode-short-break" class="button">Short Break</button>
+                <button id="mode-long-break" class="button">Long Break</button>
+            </div>
+            <div class="timer-display">
+                <svg class="progress-ring" width="200" height="200">
+                    <circle class="progress-ring-circle-bg" stroke-width="10" fill="transparent" r="90" cx="100" cy="100"/>
+                    <circle class="progress-ring-circle" stroke-width="10" fill="transparent" r="90" cx="100" cy="100"/>
+                </svg>
+                <span id="time-display">25:00</span>
+            </div>
+            <div class="timer-controls">
+                <button id="start-btn" class="button">Start</button>
+                <button id="pause-btn" class="button hidden">Pause</button>
+                <button id="reset-btn" class="button">Reset</button>
+            </div>
+        </div>
+
+        <div class="settings-section card">
+            <h3>Settings</h3>
+            <div class="form-group">
+                <label for="pomodoro-duration">Pomodoro (minutes)</label>
+                <input type="number" id="pomodoro-duration" value="25" min="1">
+            </div>
+            <div class="form-group">
+                <label for="short-break-duration">Short Break (minutes)</label>
+                <input type="number" id="short-break-duration" value="5" min="1">
+            </div>
+            <div class="form-group">
+                <label for="long-break-duration">Long Break (minutes)</label>
+                <input type="number" id="long-break-duration" value="15" min="1">
+            </div>
+            <button id="save-settings-btn" class="button">Save Settings</button>
+        </div>
+
+        <div class="log-section card">
+            <h3>Session Log</h3>
+            <ul id="session-log">
+                <!-- Log entries will be populated here -->
+            </ul>
+        </div>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="modules/main.js"></script>
+    <script src="modules/gamification.js"></script>
+    <script src="modules/pomodoro.js"></script>
+</body>
+</html>

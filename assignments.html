@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignments - Study OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/themes.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body class="bg-light">
+    <div id="loader">
+        <div id="loader-logo">StudyOS</div>
+    </div>
+    <header>
+        <!-- Navigation will be loaded here by main.js -->
+    </header>
+    <main class="container">
+        <h1>Assignment Tracker</h1>
+
+        <section id="assignment-stats" class="stats-bar card">
+            <div>
+                <h4>Total Tasks</h4>
+                <p id="stats-total">0</p>
+            </div>
+            <div>
+                <h4>Completed</h4>
+                <p id="stats-completed">0</p>
+            </div>
+            <div>
+                <h4>In Progress</h4>
+                <p id="stats-in-progress">0</p>
+            </div>
+            <div>
+                <h4>Overdue</h4>
+                <p id="stats-overdue">0</p>
+            </div>
+        </section>
+
+        <section id="add-assignment-section" class="card">
+            <button id="toggle-form-btn" class="button">Add New Assignment</button>
+            <form id="add-assignment-form" class="hidden">
+                <input type="hidden" id="assignment-id">
+                <div class="form-group">
+                    <label for="assignment-subject">Subject</label>
+                    <input type="text" id="assignment-subject" placeholder="e.g., Algebra II" required>
+                </div>
+                <div class="form-group">
+                    <label for="assignment-task">Task</label>
+                    <input type="text" id="assignment-task" placeholder="e.g., Chapter 5 Homework" required>
+                </div>
+                <div class="form-group">
+                    <label for="assignment-deadline">Deadline</label>
+                    <input type="date" id="assignment-deadline" required>
+                </div>
+                <div class="form-group">
+                    <label for="assignment-priority">Priority</label>
+                    <select id="assignment-priority">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="assignment-status">Status</label>
+                    <select id="assignment-status">
+                        <option value="not-started">Not Started</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="button">Save Assignment</button>
+                    <button type="button" id="cancel-edit-btn" class="button button-danger hidden">Cancel</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="assignments-list-section">
+            <h2>Your Assignments</h2>
+            <div class="filter-sort-bar">
+                <select id="filter-status">
+                    <option value="all">All Statuses</option>
+                    <option value="not-started">Not Started</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                </select>
+                <select id="sort-by">
+                    <option value="deadline">Sort by Deadline</option>
+                    <option value="priority">Sort by Priority</option>
+                </select>
+            </div>
+            <ul id="assignments-list">
+                <!-- Assignments will be populated here -->
+            </ul>
+        </section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="modules/main.js"></script>
+    <script src="modules/gamification.js"></script>
+    <script src="modules/assignments.js"></script>
+</body>
+</html>

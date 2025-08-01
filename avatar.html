@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avatar - Study OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/themes.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body class="bg-light">
+    <div id="loader">
+        <div id="loader-logo">StudyOS</div>
+    </div>
+    <header>
+        <!-- Navigation will be loaded here by main.js -->
+    </header>
+    <main class="container avatar-container">
+        <section class="avatar-display-card card">
+            <div id="avatar-preview">
+                <div id="avatar-body">
+                    <div id="avatar-eyes"></div>
+                    <div id="avatar-mouth"></div>
+                </div>
+            </div>
+            <h2 id="avatar-name-display">Your Name</h2>
+            <div class="xp-bar">
+                <div id="avatar-level">Level 1</div>
+                <progress id="avatar-xp-bar" value="20" max="100"></progress>
+                <div id="avatar-xp-points">20/100 XP</div>
+            </div>
+            <div class="motivational-tip">
+                <p>"Keep up the great work!"</p>
+            </div>
+        </section>
+
+        <section class="avatar-customization-card card">
+            <h3>Customize Your Avatar</h3>
+            <div class="form-group">
+                <label for="avatar-name-input">Name</label>
+                <input type="text" id="avatar-name-input" placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+                <label for="avatar-body-color">Body Color</label>
+                <input type="color" id="avatar-body-color" value="#007bff">
+            </div>
+            <div class="form-group">
+                <label for="avatar-eyes-style">Eyes</label>
+                <select id="avatar-eyes-style">
+                    <option value="normal">Normal</option>
+                    <option value="closed">Closed</option>
+                    <option value="happy">Happy</option>
+                    <option value="wink">Wink</option>
+                </select>
+            </div>
+             <div class="form-group">
+                <label for="avatar-mouth-style">Mouth</label>
+                <select id="avatar-mouth-style">
+                    <option value="smile">Smile</option>
+                    <option value="open">Open</option>
+                    <option value="sad">Sad</option>
+                </select>
+            </div>
+        </section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="modules/main.js"></script>
+    <script src="modules/gamification.js"></script>
+    <script src="modules/avatar.js"></script>
+</body>
+</html>

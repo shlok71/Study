@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mind Map - Study OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/themes.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsmind@0.8.7/style/jsmind.css">
+</head>
+<body class="bg-light">
+    <div id="loader">
+        <div id="loader-logo">StudyOS</div>
+    </div>
+    <header>
+        <!-- Navigation will be loaded here by main.js -->
+    </header>
+    <main class="container mindmap-container">
+        <aside class="maps-sidebar">
+            <h2>My Mind Maps</h2>
+            <ul id="maps-list"></ul>
+            <div class="map-actions">
+                <input type="text" id="new-map-name" placeholder="New Map Name">
+                <button id="add-map-btn" class="button">New Map</button>
+            </div>
+        </aside>
+        <section class="mindmap-main">
+            <div class="mindmap-controls card">
+                <button id="add-node-btn" class="button">Add Node</button>
+                <button id="remove-node-btn" class="button button-danger">Remove Node</button>
+                <button id="save-map-btn" class="button">Save Current Map</button>
+                <button id="export-png-btn" class="button">Export as PNG</button>
+            </div>
+            <div id="jsmind-container" class="card"></div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/jsmind@0.8.7/es6/jsmind.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="modules/main.js"></script>
+    <script src="modules/gamification.js"></script>
+    <script src="modules/mindmap.js"></script>
+</body>
+</html>

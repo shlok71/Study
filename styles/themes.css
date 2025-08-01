@@ -1,0 +1,22 @@
+/* Light & Dark Theme Color Palettes */
+
+:root {
+    --font-sans: 'Inter', sans-serif;
+    --font-display: 'Poppins', sans-serif;
+
+    /* Light Theme */
+    --bg-light: #f1f5f9;
+    --card-light: #ffffff;
+    --text-light: #0f172a;
+    --glow-light: rgba(19, 78, 74, 0.2);
+    --primary-light: #0d9488;
+}
+
+.dark-theme {
+    /* Dark Theme */
+    --bg-dark: #0b1120;
+    --card-dark: #131b2f;
+    --text-dark: #e2e8f0;
+    --glow-dark: rgba(56, 189, 248, 0.3);
+    --primary-dark: #38bdf8;
+}

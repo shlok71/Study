@@ -1,0 +1,260 @@
+/* Reset and Base Styles */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body.light {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+}
+
+body.dark {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+
+/* Layout */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+}
+
+/* Header & Nav */
+header {
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: transparent;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav a {
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+body.light nav a { color: var(--text-light); }
+body.dark nav a { color: var(--text-dark); }
+
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+body.light nav a::after { background-color: var(--primary-light); }
+body.dark nav a::after { background-color: var(--primary-dark); }
+
+
+nav a:hover::after, nav a.active::after {
+    width: 100%;
+}
+
+/* Cards & Glassmorphism */
+.card {
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+body.light .card {
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}
+
+body.dark .card {
+    background: rgba(19, 27, 47, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+body.light .card::before {
+    background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), var(--glow-light) 0%, transparent 40%);
+}
+body.dark .card::before {
+    background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), var(--glow-dark) 0%, transparent 40%);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+/* Buttons */
+.button {
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+body.light .button {
+    background-color: var(--primary-light);
+    color: white;
+}
+body.dark .button {
+    background-color: var(--primary-dark);
+    color: var(--bg-dark);
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+body.light .button:hover { box-shadow: 0 4px 15px var(--glow-light); }
+body.dark .button:hover { box-shadow: 0 4px 20px var(--glow-dark); }
+
+
+/* Add more component styles here as they are redesigned */
+
+/* --- Notes Module Redesign --- */
+.notes-sidebar #notes-list li {
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.notes-sidebar #notes-list li:hover {
+    transform: translateX(5px);
+}
+body.light .notes-sidebar #notes-list li:hover {
+    border-left-color: var(--primary-light);
+    background: var(--glow-light);
+}
+body.dark .notes-sidebar #notes-list li:hover {
+    border-left-color: var(--primary-dark);
+    background: var(--glow-dark);
+}
+
+.note-editor-section {
+    box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+    border-radius: 16px;
+}
+body.dark .note-editor-section {
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+}
+
+/* --- Flashcards Module Redesign --- */
+.deck-carousel {
+    overflow: hidden;
+    position: relative;
+    height: 120px; /* Adjust as needed */
+    margin-bottom: 1rem;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 1rem;
+    position: absolute;
+    left: 0;
+    transition: transform 0.5s ease-in-out;
+}
+
+.deck-card {
+    width: 100px;
+    height: 120px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.deck-card:hover {
+    transform: translateY(-5px);
+}
+
+/* --- Tracker Module Redesign --- */
+.sliding-tabs-container {
+    position: relative;
+    margin-bottom: 2rem;
+    width: fit-content;
+}
+
+.tabs-nav {
+    display: flex;
+    position: relative;
+    background: rgba(128, 128, 128, 0.1);
+    padding: 0.5rem;
+    border-radius: 12px;
+}
+
+.tab-link {
+    background: none;
+    border: none;
+    color: inherit;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: color 0.3s ease;
+}
+
+.tab-link.active {
+    /* Color will be handled by the slider behind it */
+}
+
+.tab-slider {
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0.5rem;
+    border-radius: 8px;
+    z-index: 1;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+body.light .tab-slider { background-color: var(--primary-light); }
+body.dark .tab-slider { background-color: var(--primary-dark); }

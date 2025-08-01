@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools - Study OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/themes.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body class="bg-light">
+    <div id="loader">
+        <div id="loader-logo">StudyOS</div>
+    </div>
+    <header>
+        <!-- Navigation will be loaded here by main.js -->
+    </header>
+    <main class="container">
+        <h1>AI Tools Panel</h1>
+
+        <section class="external-ai-tools card">
+            <h3>External AI Services</h3>
+            <div class="quick-launch-buttons">
+                <a href="https://chat.openai.com" target="_blank" class="button">ChatGPT</a>
+                <a href="https://gemini.google.com" target="_blank" class="button">Gemini</a>
+                <button id="claude-artifact-btn" class="button">Claude Artifact</button>
+            </div>
+        </section>
+
+        <section class="local-ai-chat card">
+            <h3>Local Meta AI Chat (Llama 3)</h3>
+            <p>Note: Requires a local AI server (like Ollama) running at <code>http://localhost:11434</code>.</p>
+            <div id="chat-window">
+                <div id="chat-messages"></div>
+                <div id="chat-input-container">
+                    <textarea id="chat-input" placeholder="Ask Llama..."></textarea>
+                    <button id="send-chat-btn" class="button">Send</button>
+                    <button id="voice-input-btn" class="button">🎙️</button>
+                </div>
+            </div>
+            <div class="tts-toggle">
+                <label for="tts-enabled">Text-to-Speech:</label>
+                <input type="checkbox" id="tts-enabled">
+            </div>
+        </section>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="modules/main.js"></script>
+    <script src="modules/gamification.js"></script>
+    <script src="modules/ai.js"></script>
+</body>
+</html>

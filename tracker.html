@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracker - Study OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/themes.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body class="bg-light">
+    <div id="loader">
+        <div id="loader-logo">StudyOS</div>
+    </div>
+    <header>
+        <!-- Navigation will be loaded here by main.js -->
+    </header>
+    <main class="container">
+        <h1>Progress Tracker</h1>
+
+        <div class="sliding-tabs-container">
+            <div class="tabs-nav">
+                <button class="tab-link active" data-tab="analytics">Analytics</button>
+                <button class="tab-link" data-tab="heatmap">Heatmap</button>
+                <button class="tab-link" data-tab="habits">Habits</button>
+                <div class="tab-slider"></div>
+            </div>
+        </div>
+
+        <div class="tracker-grid">
+            <section class="analytics-overview-card card">
+                <h3>Analytics Overview</h3>
+                <div class="charts-container">
+                    <div class="chart-wrapper">
+                        <h4>Weekly Study Time (minutes)</h4>
+                        <canvas id="weekly-study-chart"></canvas>
+                    </div>
+                    <div class="chart-wrapper">
+                        <h4>Task Completion</h4>
+                        <canvas id="task-completion-chart"></canvas>
+                    </div>
+                    <div class="chart-wrapper">
+                        <h4>Goal Success Rate</h4>
+                        <canvas id="goal-success-chart"></canvas>
+                    </div>
+                    <div class="chart-wrapper">
+                        <h4>Focus Sessions</h4>
+                        <canvas id="focus-sessions-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <section class="heatmap-card card">
+                <h3>Study Heatmap</h3>
+                <div id="heatmap-container">
+                    <!-- Heatmap will be generated here -->
+                </div>
+            </section>
+
+            <section class="habit-tracker-card card">
+                <h3>Habit Tracker</h3>
+                <ul id="habits-list">
+                    <!-- Habits will be populated here -->
+                </ul>
+                <div class="add-habit-form">
+                    <input type="text" id="new-habit-name" placeholder="e.g., Read for 30 mins">
+                    <button id="add-habit-btn" class="button">Add Habit</button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="modules/main.js"></script>
+    <script src="modules/gamification.js"></script>
+    <script src="modules/tracker.js"></script>
+</body>
+</html>

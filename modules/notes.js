@@ -199,6 +199,33 @@ document.addEventListener('DOMContentLoaded', () => {
     exportNoteBtn.addEventListener('click', exportNotes);
     importNoteBtn.addEventListener('click', importNotes);
 
+    const manusSummarizeBtn = document.getElementById('manus-summarize-btn');
+    manusSummarizeBtn.addEventListener('click', async () => {
+        const text = quill.getText();
+        if (text.trim().length < 100) { // Require a minimum length for a useful summary
+            alert('Please write more content before summarizing.');
+            return;
+        }
+
+        manusSummarizeBtn.textContent = 'Summarizing...';
+        manusSummarizeBtn.disabled = true;
+
+        const result = await MANUS_API.summarizeText(text);
+
+        if (result && result.summary) {
+            const summaryHeader = { insert: '\n\n--- Manus Summary ---\n', attributes: { bold: true } };
+            const summaryText = { insert: result.summary + '\n' };
+            const delta = new Delta().insert(quill.getContents().ops).insert(summaryHeader).insert(summaryText);
+            quill.setContents(delta);
+        } else {
+            alert('Could not generate a summary.');
+        }
+
+        manusSummarizeBtn.textContent = 'Summarize with Manus';
+        manusSummarizeBtn.disabled = false;
+    });
+
+
     // Initial load
     renderNotesList();
 });

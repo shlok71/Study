@@ -245,6 +245,54 @@ document.addEventListener('DOMContentLoaded', () => {
         input.click();
     });
 
+    const claudeCardGeneratorBtn = document.getElementById('claude-card-generator');
+    claudeCardGeneratorBtn.addEventListener('click', async () => {
+        if (!currentDeckId) {
+            alert('Please select a deck to add cards to.');
+            return;
+        }
+
+        const noteTitle = prompt('Enter the title of the note to generate flashcards from:');
+        if (!noteTitle) return;
+
+        const notes = JSON.parse(localStorage.getItem('notes') || '{}');
+        const note = Object.values(notes).find(n => n.title.toLowerCase() === noteTitle.toLowerCase());
+
+        if (!note) {
+            alert(`Note with title "${noteTitle}" not found.`);
+            return;
+        }
+
+        // A very basic way to get text from Quill's Delta format
+        const noteText = note.content.ops.map(op => op.insert).join('');
+
+        claudeCardGeneratorBtn.textContent = 'Generating...';
+        claudeCardGeneratorBtn.disabled = true;
+
+        const result = await MANUS_API.generateFlashcards(noteText);
+
+        if (result && result.flashcards) {
+            result.flashcards.forEach(card => {
+                decks[currentDeckId].cards.push({
+                    id: Date.now().toString() + Math.random(),
+                    front: card.front,
+                    back: card.back,
+                    easeFactor: 2.5,
+                    interval: 0,
+                    dueDate: new Date().toISOString()
+                });
+            });
+            saveDecks();
+            updateDeckStats();
+            alert(`${result.flashcards.length} flashcards generated and added to the deck!`);
+        } else {
+            alert('Could not generate flashcards.');
+        }
+
+        claudeCardGeneratorBtn.textContent = 'Generate with AI';
+        claudeCardGeneratorBtn.disabled = false;
+    });
+
     // Initial Load
     selectDeck(null);
 });

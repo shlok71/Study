@@ -8,11 +8,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const ttsToggle = document.getElementById('tts-enabled');
 
     // --- External Tools ---
+    const manusLauncherBtn = document.getElementById('manus-launcher-btn');
+
     claudeArtifactBtn.addEventListener('click', () => {
         const claudeUrl = 'https://claude.ai/public/artifacts/0e6f226e-70b0-418d-a03c-77ba65e4ba14?fullscreen=false';
-        // Simple popup, can be improved with a custom modal if needed
         window.open(claudeUrl, 'Claude Artifact', 'width=800,height=600');
     });
+
+    function openManus() {
+        window.open("https://chat.manus.ai", "_blank", "width=1200,height=700");
+    }
+    manusLauncherBtn.addEventListener('click', openManus);
 
     // --- Local Meta AI Chat ---
     let conversationHistory = [];
